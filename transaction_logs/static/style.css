@@ -1,0 +1,86 @@
+body {
+    font-family: 'Courier New', Courier, monospace;
+    background-color: #0c1015;
+    margin: 0;
+    padding: 30px;
+    color: #c9d1d9;
+}
+
+.container{
+    margin: 0 auto;
+    max-width: 1300px;
+    display: flex;
+    flex-direction: column;
+}
+
+.header{
+    border: 1px solid #da3637;
+    background: rgba(218, 54, 55, 0.05);
+    padding: 20px;
+    border: 8px;
+    margin-bottom: 30px;
+}
+
+.header h1{
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 22px;
+    color: #f85149;
+}
+
+.header p{
+    margin: 5px 0 0 0 ; 
+    color: #8b949e;
+    font-size: 12px;
+
+}
+
+.grid_layout{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+.sec_card{
+    background-color: #161b22;
+    border: 1px solid #30363d;
+    padding: 20px;
+    border-radius: 6px;
+}
+
+.sec_card h3{
+    color: #58a6ff;
+    border-bottom: 1px solid #21262d;
+    margin-top: 0;
+    padding-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 14px;
+}
+
+table{
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    margin-top: 15px;
+}
+
+th, td{
+    padding: 10px;
+    text-align: left;
+    border-bottom: 1px solid #21262d;
+}
+th {
+    background-color: #21262d;
+    color: #8b949e;
+}
+
+.badge-danger {
+    background-color: rgba(248, 81, 73, 0.15);
+    color: #ff7b72;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-weight: bold;
+    border: 1px solid rgba(248, 81, 73, 0.4);
+}

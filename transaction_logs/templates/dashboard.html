@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Fraud Audit Dashboard</title>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Fraud and transaction Audit Console</h1>
+            <p>SYSTEM STATUS : ACTIVE </p>
+        </div>
+        <div class="grid_layout">
+            <div class="sec_card">
+                <h3> Transaction Velocity Anomalies</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>User ID</th>
+                            <th>Transactions Per User</th>
+                            <th>Minutes Between</th>
+                            <th>Stability Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for transactions in transaction_fraud %}
+                        <tr>
+                            <td>{{transactions.new_user_id}}</td>
+                            <td>{{transactions.total_transaction_per_user}}</td>
+                            <td>{{transactions.minutes_between}} mins</td>
+                            <td><span class="badge-danger">HIGH VELOCITY</span></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            <div class="sec_card">
+                <h3>Impossible Travel Alert</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>User ID</th>
+                            <th>Origin</th>
+                            <th>Destination</th>
+                            <th>Time Delta</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for travel in country_fraud %}
+                        <tr>
+                            <td>{{travel.new_user_id}}</td>
+                            <td>{{travel.country1}}</td>
+                            <td>{{travel.country2}}</td>
+                            <td>{{travel.minutes_diff}}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+<script>
+    const travel = {{ country_fraud | tojson }}
+    const transactions = {{ transaction_fraud | tojson}}
+</script>
+</html>
